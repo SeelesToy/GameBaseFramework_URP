@@ -1,0 +1,247 @@
+[
+  {
+    "width": 128,
+    "file": "LittleRedHood.png",
+    "regions": [
+      {
+        "page": "LittleRedHood.png",
+        "width": 28,
+        "name": "head",
+        "x": 2,
+        "y": 4,
+        "height": 24
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 14,
+        "name": "torso",
+        "x": 41,
+        "y": 10,
+        "height": 11
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 16,
+        "name": "cape",
+        "x": 72,
+        "y": 7,
+        "height": 18
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 16,
+        "name": "skirt",
+        "x": 104,
+        "y": 12,
+        "height": 7
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 4,
+        "name": "upperarm_back",
+        "x": 14,
+        "y": 45,
+        "height": 5
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 3,
+        "name": "forearm_back",
+        "x": 46,
+        "y": 46,
+        "height": 4
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 4,
+        "name": "upperarm_front",
+        "x": 78,
+        "y": 45,
+        "height": 5
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 3,
+        "name": "forearm_front",
+        "x": 110,
+        "y": 46,
+        "height": 4
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 4,
+        "name": "thigh_back",
+        "x": 14,
+        "y": 77,
+        "height": 5
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 6,
+        "name": "shin_back",
+        "x": 45,
+        "y": 76,
+        "height": 7
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 4,
+        "name": "thigh_front",
+        "x": 78,
+        "y": 77,
+        "height": 5
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 6,
+        "name": "shin_front",
+        "x": 109,
+        "y": 76,
+        "height": 7
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 4,
+        "name": "hand_back",
+        "x": 14,
+        "y": 110,
+        "height": 4
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 4,
+        "name": "hand_front",
+        "x": 46,
+        "y": 110,
+        "height": 4
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 6,
+        "name": "weapon",
+        "x": 77,
+        "y": 102,
+        "height": 20
+      },
+      {
+        "page": "LittleRedHood.png",
+        "width": 3,
+        "name": "potion",
+        "x": 110,
+        "y": 109,
+        "height": 5
+      }
+    ],
+    "height": 128
+  },
+  {
+    "width": 64,
+    "file": "LittleRedHoodFX.png",
+    "regions": [
+      {
+        "page": "LittleRedHoodFX.png",
+        "width": 28,
+        "name": "fx_slash",
+        "x": 2,
+        "y": 2,
+        "height": 28
+      },
+      {
+        "page": "LittleRedHoodFX.png",
+        "width": 24,
+        "name": "fx_burst",
+        "x": 36,
+        "y": 4,
+        "height": 24
+      },
+      {
+        "page": "LittleRedHoodFX.png",
+        "width": 28,
+        "name": "fx_ring",
+        "x": 2,
+        "y": 43,
+        "height": 10
+      },
+      {
+        "page": "LittleRedHoodFX.png",
+        "width": 8,
+        "name": "fx_spark",
+        "x": 44,
+        "y": 44,
+        "height": 8
+      }
+    ],
+    "height": 64
+  },
+  {
+    "width": 128,
+    "file": "LittleRedHoodFaces.png",
+    "regions": [
+      {
+        "page": "LittleRedHoodFaces.png",
+        "width": 28,
+        "name": "head_neutral",
+        "x": 2,
+        "y": 4,
+        "height": 24
+      },
+      {
+        "page": "LittleRedHoodFaces.png",
+        "width": 28,
+        "name": "head_blink",
+        "x": 34,
+        "y": 4,
+        "height": 24
+      },
+      {
+        "page": "LittleRedHoodFaces.png",
+        "width": 28,
+        "name": "head_attack",
+        "x": 66,
+        "y": 4,
+        "height": 24
+      },
+      {
+        "page": "LittleRedHoodFaces.png",
+        "width": 28,
+        "name": "head_hurt",
+        "x": 98,
+        "y": 4,
+        "height": 24
+      },
+      {
+        "page": "LittleRedHoodFaces.png",
+        "width": 28,
+        "name": "head_drink",
+        "x": 2,
+        "y": 36,
+        "height": 24
+      },
+      {
+        "page": "LittleRedHoodFaces.png",
+        "width": 28,
+        "name": "head_tired",
+        "x": 34,
+        "y": 36,
+        "height": 24
+      },
+      {
+        "page": "LittleRedHoodFaces.png",
+        "width": 3,
+        "name": "neck",
+        "x": 78,
+        "y": 46,
+        "height": 3
+      },
+      {
+        "page": "LittleRedHoodFaces.png",
+        "width": 8,
+        "name": "collar_front",
+        "x": 108,
+        "y": 46,
+        "height": 3
+      }
+    ],
+    "height": 64
+  }
+]

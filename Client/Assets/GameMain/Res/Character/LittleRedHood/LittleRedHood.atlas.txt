@@ -1,0 +1,76 @@
+LittleRedHood.png
+	size: 128, 128
+	format: RGBA8888
+	filter: Nearest, Nearest
+	repeat: none
+	pma: false
+head
+	bounds: 2, 4, 28, 24
+torso
+	bounds: 41, 10, 14, 11
+cape
+	bounds: 72, 7, 16, 18
+skirt
+	bounds: 104, 12, 16, 7
+upperarm_back
+	bounds: 14, 45, 4, 5
+forearm_back
+	bounds: 46, 46, 3, 4
+upperarm_front
+	bounds: 78, 45, 4, 5
+forearm_front
+	bounds: 110, 46, 3, 4
+thigh_back
+	bounds: 14, 77, 4, 5
+shin_back
+	bounds: 45, 76, 6, 7
+thigh_front
+	bounds: 78, 77, 4, 5
+shin_front
+	bounds: 109, 76, 6, 7
+hand_back
+	bounds: 14, 110, 4, 4
+hand_front
+	bounds: 46, 110, 4, 4
+weapon
+	bounds: 77, 102, 6, 20
+potion
+	bounds: 110, 109, 3, 5
+
+LittleRedHoodFX.png
+	size: 64, 64
+	format: RGBA8888
+	filter: Nearest, Nearest
+	repeat: none
+	pma: false
+fx_slash
+	bounds: 2, 2, 28, 28
+fx_burst
+	bounds: 36, 4, 24, 24
+fx_ring
+	bounds: 2, 43, 28, 10
+fx_spark
+	bounds: 44, 44, 8, 8
+
+LittleRedHoodFaces.png
+	size: 128, 64
+	format: RGBA8888
+	filter: Nearest, Nearest
+	repeat: none
+	pma: false
+head_neutral
+	bounds: 2, 4, 28, 24
+head_blink
+	bounds: 34, 4, 28, 24
+head_attack
+	bounds: 66, 4, 28, 24
+head_hurt
+	bounds: 98, 4, 28, 24
+head_drink
+	bounds: 2, 36, 28, 24
+head_tired
+	bounds: 34, 36, 28, 24
+neck
+	bounds: 78, 46, 3, 3
+collar_front
+	bounds: 108, 46, 8, 3

@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 2,
+  "facing": "right",
+  "units": "Spine units; 8 units per source pixel; Unity scale 0.01",
+  "sampleRate": 12,
+  "pixelArt": {
+    "spineUnitsPerPixel": 8,
+    "poseFps": 12,
+    "viewWidth": 640,
+    "viewHeight": 560,
+    "paletteColors": 24
+  },
+  "defaultAnimation": "idle",
+  "gameplayNote": "像素姿态和事件不自动产生伤害、无敌、物品和实体移动；业务逻辑订阅事件。",
+  "clips": [
+    {
+      "name": "idle",
+      "label": "待机",
+      "duration": 2,
+      "loop": true,
+      "notes": "12 fps 像素待机，头部轻点一像素，脚底保持地面。",
+      "events": []
+    },
+    {
+      "name": "walk",
+      "label": "行走",
+      "duration": 0.8,
+      "loop": true,
+      "notes": "0.8 秒原地行走；交替迈步、约一像素身体起伏，实体位移由游戏控制。",
+      "events": [
+        {
+          "time": 0.08,
+          "name": "footstep",
+          "value": 0,
+          "text": "left"
+        },
+        {
+          "time": 0.4,
+          "name": "footstep",
+          "value": 1,
+          "text": "right"
+        }
+      ]
+    },
+    {
+      "name": "attack_01",
+      "label": "攻击一 · 斜斩",
+      "duration": 0.68,
+      "loop": false,
+      "notes": "短前摇、单格踏步、斜斩；蓄力、命中和收招为清晰的像素姿态。",
+      "events": [
+        {
+          "time": 0.235,
+          "name": "hit",
+          "value": 1,
+          "text": "attack_01"
+        },
+        {
+          "time": 0.3,
+          "name": "combo_open",
+          "value": 2,
+          "text": ""
+        },
+        {
+          "time": 0.52,
+          "name": "combo_close",
+          "value": 2,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "attack_02",
+      "label": "攻击二 · 反手挑斩",
+      "duration": 0.72,
+      "loop": false,
+      "notes": "低位回剑后反手上挑；身体保持紧凑。",
+      "events": [
+        {
+          "time": 0.24,
+          "name": "hit",
+          "value": 2,
+          "text": "attack_02"
+        },
+        {
+          "time": 0.32,
+          "name": "combo_open",
+          "value": 3,
+          "text": ""
+        },
+        {
+          "time": 0.56,
+          "name": "combo_close",
+          "value": 3,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "attack_03",
+      "label": "攻击三 · 重斩终结",
+      "duration": 0.94,
+      "loop": false,
+      "notes": "举剑定格后重斩，以踏步和停顿强调力量。",
+      "events": [
+        {
+          "time": 0.36,
+          "name": "hit",
+          "value": 3,
+          "text": "attack_03"
+        },
+        {
+          "time": 0.4,
+          "name": "land",
+          "value": 0,
+          "text": "heavy_step"
+        },
+        {
+          "time": 0.6,
+          "name": "combo_close",
+          "value": 0,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "attack_combo",
+      "label": "三段连续攻击",
+      "duration": 1.61,
+      "loop": false,
+      "notes": "三段已衔接，保留原命中与连招窗口时刻。",
+      "events": [
+        {
+          "time": 0.235,
+          "name": "hit",
+          "value": 1,
+          "text": "attack_01"
+        },
+        {
+          "time": 0.3,
+          "name": "combo_open",
+          "value": 2,
+          "text": ""
+        },
+        {
+          "time": 0.43,
+          "name": "combo_close",
+          "value": 2,
+          "text": ""
+        },
+        {
+          "time": 0.55,
+          "name": "hit",
+          "value": 2,
+          "text": "attack_02"
+        },
+        {
+          "time": 0.63,
+          "name": "combo_open",
+          "value": 3,
+          "text": ""
+        },
+        {
+          "time": 0.86,
+          "name": "combo_close",
+          "value": 3,
+          "text": ""
+        },
+        {
+          "time": 1.03,
+          "name": "hit",
+          "value": 3,
+          "text": "attack_03"
+        },
+        {
+          "time": 1.07,
+          "name": "land",
+          "value": 0,
+          "text": "heavy_step"
+        }
+      ]
+    },
+    {
+      "name": "defend",
+      "label": "防御 · 举剑格挡",
+      "duration": 0.78,
+      "loop": false,
+      "notes": "举剑架挡，后坐一格受力，再收回待机。",
+      "events": [
+        {
+          "time": 0.14,
+          "name": "guard_on",
+          "value": 0,
+          "text": ""
+        },
+        {
+          "time": 0.59,
+          "name": "guard_off",
+          "value": 0,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "defend_loop",
+      "label": "持续防御",
+      "duration": 1.1,
+      "loop": true,
+      "notes": "保持架挡，持续防御状态由游戏管理。",
+      "events": []
+    },
+    {
+      "name": "dodge",
+      "label": "闪避 · 后撤低伏",
+      "duration": 0.72,
+      "loop": false,
+      "notes": "三像素后撤加短腿下蹲；视觉偏移归零。",
+      "events": [
+        {
+          "time": 0.1,
+          "name": "invulnerable_on",
+          "value": 0,
+          "text": ""
+        },
+        {
+          "time": 0.4,
+          "name": "invulnerable_off",
+          "value": 0,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "skill_cast",
+      "label": "技能 · 蓄力剑光",
+      "duration": 1.5,
+      "loop": false,
+      "notes": "举剑蓄力一拍，向前推出像素剑光。",
+      "events": [
+        {
+          "time": 0.2,
+          "name": "skill_charge",
+          "value": 0,
+          "text": ""
+        },
+        {
+          "time": 0.79,
+          "name": "skill_release",
+          "value": 1,
+          "text": "sword_wave"
+        },
+        {
+          "time": 0.81,
+          "name": "hit",
+          "value": 10,
+          "text": "skill_cast"
+        }
+      ]
+    },
+    {
+      "name": "knockdown",
+      "label": "倒地",
+      "duration": 0.78,
+      "loop": false,
+      "notes": "侧倒后停留，按大头外缘设置落地高度。",
+      "events": [
+        {
+          "time": 0.46,
+          "name": "land",
+          "value": 1,
+          "text": "body"
+        }
+      ]
+    },
+    {
+      "name": "down_loop",
+      "label": "倒地保持",
+      "duration": 1.2,
+      "loop": true,
+      "notes": "与倒地、击飞末帧及起身首帧一致。",
+      "events": []
+    },
+    {
+      "name": "getup",
+      "label": "起身",
+      "duration": 1.18,
+      "loop": false,
+      "notes": "短手撑地、蹲姿、站起；头部保持紧凑连接。",
+      "events": [
+        {
+          "time": 0.93,
+          "name": "getup_complete",
+          "value": 0,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "name": "knockback",
+      "label": "被击飞",
+      "duration": 1.12,
+      "loop": false,
+      "notes": "八像素视觉抛物线、翻转、坠地；水平击退由游戏控制。",
+      "events": [
+        {
+          "time": 0.8,
+          "name": "land",
+          "value": 2,
+          "text": "knockback"
+        }
+      ]
+    },
+    {
+      "name": "pickup",
+      "label": "拾取",
+      "duration": 1.32,
+      "loop": false,
+      "notes": "小人俯身短蹲，拾起后将药剂收纳。",
+      "events": [
+        {
+          "time": 0.57,
+          "name": "item_pickup",
+          "value": 1,
+          "text": "potion"
+        }
+      ]
+    },
+    {
+      "name": "use_item",
+      "label": "使用道具 · 饮用药剂",
+      "duration": 1.3,
+      "loop": false,
+      "notes": "短臂举瓶，饮用段按新像素嘴部位置保持瓶口接触。",
+      "events": [
+        {
+          "time": 0.63,
+          "name": "item_use",
+          "value": 1,
+          "text": "potion"
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    "neutral",
+    "blink",
+    "attack",
+    "hurt",
+    "drink",
+    "tired"
+  ],
+  "revision": "Tiny pixel-art Red Hood: chibi rig, 24-color native sprites, 12fps stepped poses"
+}

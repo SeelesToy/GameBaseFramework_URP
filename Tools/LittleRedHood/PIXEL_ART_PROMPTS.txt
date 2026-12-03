@@ -1,0 +1,39 @@
+Mode: built-in image_gen. Generated art is normalized into native sprite sizes by the packer, with a shared 24-color palette, binary alpha and no smoothing.
+
+BODY
+Use case: stylized-concept.
+Production PIXEL ART sprite-part atlas for an extremely small chibi dungeon-crawler heroine, like the visual simplicity and proportions of Soul Knight. This is a complete restyle, NOT a pixelation of a tall anime character. Little Red Riding Hood: dark crimson square-pointed hood, a few white/silver hair pixels, pale square face with TWO SIMPLE BLACK PIXEL EYES, tiny mouth, burgundy tunic, brown belt/gloves/boots, ONE short one-handed straight steel sword. Very big head and tiny compact body, about TWO heads tall when assembled. Connected collar with no visible long neck.
+TRUE low-resolution retro pixel art: hard square pixel clusters, one-logical-pixel dark plum outlines, 2 or 3 flat colors per material, total approximately 16-20 colors, no gradients, no antialias, NO high-res eyes, NO painted texture, NO realistic anatomy. Native assembled sprite about 28px wide by 44px tall. RIGHT-facing three-quarter view. Make a 1024x1024 transparent export representing an approximately128x128 logical pixel atlas enlarged 8 times using nearest neighbor. All raster marks must align to a consistent chunky square grid.
+Exact 4x4 invisible grid, 16 isolated parts fully inside separate equal cells, plenty of transparent space. No labels or gridlines. Row-major:
+r1c1 complete 28x24-logical-pixel head with red hood, silver bangs, tiny face, dark-red/plum collar flush directly under chin (no floating head, no long neck);
+r1c2 compact sleeveless torso 14x11 pixels, burgundy tunic, tiny dark belt;
+r1c3 short rear red cape16x18 pixels, compact blocky trapezoid ending in two square points;
+r1c4 tiny skirt/pelvis16x7 pixels with dark belt and one brass buckle.
+r2c1 far upper arm4x5 pixels, red sleeve, shoulder up elbow down;
+r2c2 far forearm3x4 pixels, brown glove/bracer, elbow up wrist down;
+r2c3 near upper arm4x5 pixels matching;
+r2c4 near forearm3x4 pixels matching.
+r3c1 far thigh4x5 pixels, dark pants, hip up knee down;
+r3c2 far shin and boot6x7 pixels, chunky brown boot toe to RIGHT;
+r3c3 near thigh4x5 pixels;
+r3c4 near shin and boot6x7 pixels toe RIGHT.
+r4c1 small open left hand4x4pixels brown glove;
+r4c2 small closed sword grip right hand4x4pixels brown glove;
+r4c3 entire single-handed sword6x20pixels pointing UP, silver squared steel blade, small brass guard, short brown grip, NOT giant two-handed sword;
+r4c4 a small OPEN uncorked red healing potion bottle3x5pixels, visible open mouth, no cork anywhere.
+Parts remain at their correct tiny logical sizes within cells, do not add detail to fill cells. Clean actual transparency outside sprites. No character poster, no frame, no scenery, no words, no smooth edges. Focus on cute tiny game readability.
+
+FACES
+Use case: identity-preserve. Edit the referenced tiny pixel-art Red Riding Hood head into a production expression sheet. Preserve exactly the simple Soul Knight-like pixel style, very chunky low-resolution pixels, square crimson hood silhouette, few chunky silver hair pixels, pale blocky face, 2 simple black pixel eyes, short dark red collar directly connected under chin. NO anime detail, NO eyelashes, NO painted texture, NO long neck, NO smooth shading.
+Make an exact invisible 4-column x 2-row transparent sprite sheet. Six head variants MUST be exactly the same size, same pixel grid, same head angle and relative position inside all cells. ONLY change the few eye / eyebrow / mouth pixels. The original reference head is approximately28x24 logical pixels and every head must remain that simple. Use consistent big square pixel blocks enlarged by nearest-neighbor.
+Row1: neutral head with tiny mouth; blink head with both eyes one horizontal dark pixel line; attack head with small slanted pixel brows and a tiny open effort mouth; hurt head with tightly closed eyes and a small strained mouth.
+Row2: drinking head with half-closed eyes and one pursed mouth pixel; tired head with half-closed eyes and small neutral mouth; a separate tiny 3x3-logical-pixel neck/collar overlap connector in muted skin and dark crimson (no face no head); a separate tiny 8x3-pixel dark crimson collar bar (no face no head).
+All eight parts centered in their own equal cells with generous transparent margins and absolutely no touching cell edges. Same hood/hair outlines on ALL six heads. Transparent alpha, no grid, no caption, no text. Pixel-game readability at native size, not a big character portrait.
+
+EFFECTS
+Use case: stylized-concept. Production 2D PIXEL ART VFX atlas for a tiny Soul Knight-like dungeon-crawler swordswoman. Exact invisible 2x2 grid of four isolated transparent sprites. All art has consistent chunky square pixels, dark gold outline, 2-3 flat shades of ivory/yellow/gold, no antialiasing, no blur, no gradients, no painterly texture. Each design should have at most28x28 logical pixels enlarged with nearest-neighbor, with generous transparent padding inside its own quadrant.
+Top-left: a bright angular crescent sword slash, hollow open toward screen RIGHT, sharp pixel stair-step ends.
+Top-right: compact six-ray gold/ivory impact star with tiny red center.
+Bottom-left: thin horizontal elliptical gold magic ring, about28x10 logicalpixels, with just four square points, hollow transparent middle.
+Bottom-right: simple four-point pickup sparkle about8x8logicalpixels with one tiny satellite dot.
+Absolutely no characters, words, numbers, borders, ground, background or gridlines. Actual transparent alpha around and inside all effects. Cute simple retro game effects matching16color pixel sprites.

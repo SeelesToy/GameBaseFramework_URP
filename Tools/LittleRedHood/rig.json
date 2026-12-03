@@ -1,0 +1,788 @@
+{
+  "bones": [
+    {
+      "name": "root",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "motion",
+      "parent": "root",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "hips",
+      "parent": "motion",
+      "x": 0,
+      "y": 88,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "torso",
+      "parent": "hips",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "x": 0,
+      "y": 88,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "cape",
+      "parent": "torso",
+      "x": -16,
+      "y": 80,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "skirt",
+      "parent": "hips",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "thigh_back",
+      "parent": "hips",
+      "x": -16,
+      "y": -8,
+      "rotation": 0,
+      "length": 32
+    },
+    {
+      "name": "shin_back",
+      "parent": "thigh_back",
+      "x": 0,
+      "y": -32,
+      "rotation": 0,
+      "length": 48
+    },
+    {
+      "name": "thigh_front",
+      "parent": "hips",
+      "x": 16,
+      "y": -8,
+      "rotation": 0,
+      "length": 32
+    },
+    {
+      "name": "shin_front",
+      "parent": "thigh_front",
+      "x": 0,
+      "y": -32,
+      "rotation": 0,
+      "length": 48
+    },
+    {
+      "name": "upperarm_back",
+      "parent": "torso",
+      "x": 40,
+      "y": 64,
+      "rotation": 0,
+      "length": 24
+    },
+    {
+      "name": "forearm_back",
+      "parent": "upperarm_back",
+      "x": 0,
+      "y": -24,
+      "rotation": 0,
+      "length": 24
+    },
+    {
+      "name": "hand_back",
+      "parent": "forearm_back",
+      "x": 0,
+      "y": -24,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "upperarm_front",
+      "parent": "torso",
+      "x": -40,
+      "y": 64,
+      "rotation": 0,
+      "length": 24
+    },
+    {
+      "name": "forearm_front",
+      "parent": "upperarm_front",
+      "x": 0,
+      "y": -24,
+      "rotation": 0,
+      "length": 24
+    },
+    {
+      "name": "hand_front",
+      "parent": "forearm_front",
+      "x": 0,
+      "y": -24,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "weapon",
+      "parent": "hand_front",
+      "x": 16,
+      "y": -4,
+      "rotation": -35,
+      "length": 160
+    },
+    {
+      "name": "item",
+      "parent": "hand_back",
+      "x": 8,
+      "y": -8,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "fx_slash",
+      "parent": "motion",
+      "x": 120,
+      "y": 160,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "fx_burst",
+      "parent": "motion",
+      "x": 128,
+      "y": 176,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "fx_ring",
+      "parent": "motion",
+      "x": 0,
+      "y": 8,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "fx_spark",
+      "parent": "item",
+      "x": 32,
+      "y": -16,
+      "rotation": 0,
+      "length": 0
+    }
+  ],
+  "slots": [
+    {
+      "name": "fx_ring",
+      "bone": "fx_ring"
+    },
+    {
+      "name": "cape",
+      "bone": "cape",
+      "attachment": "cape"
+    },
+    {
+      "name": "upperarm_back",
+      "bone": "upperarm_back",
+      "attachment": "upperarm_back"
+    },
+    {
+      "name": "forearm_back",
+      "bone": "forearm_back",
+      "attachment": "forearm_back"
+    },
+    {
+      "name": "hand_back",
+      "bone": "hand_back",
+      "attachment": "hand_back"
+    },
+    {
+      "name": "thigh_back",
+      "bone": "thigh_back",
+      "attachment": "thigh_back"
+    },
+    {
+      "name": "shin_back",
+      "bone": "shin_back",
+      "attachment": "shin_back"
+    },
+    {
+      "name": "thigh_front",
+      "bone": "thigh_front",
+      "attachment": "thigh_front"
+    },
+    {
+      "name": "shin_front",
+      "bone": "shin_front",
+      "attachment": "shin_front"
+    },
+    {
+      "name": "skirt",
+      "bone": "skirt",
+      "attachment": "skirt"
+    },
+    {
+      "name": "neck",
+      "bone": "head",
+      "attachment": "neck"
+    },
+    {
+      "name": "torso",
+      "bone": "torso",
+      "attachment": "torso"
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "attachment": "head_neutral"
+    },
+    {
+      "name": "item",
+      "bone": "item"
+    },
+    {
+      "name": "upperarm_front",
+      "bone": "upperarm_front",
+      "attachment": "upperarm_front"
+    },
+    {
+      "name": "forearm_front",
+      "bone": "forearm_front",
+      "attachment": "forearm_front"
+    },
+    {
+      "name": "weapon",
+      "bone": "weapon",
+      "attachment": "weapon"
+    },
+    {
+      "name": "hand_front",
+      "bone": "hand_front",
+      "attachment": "hand_front"
+    },
+    {
+      "name": "fx_slash",
+      "bone": "fx_slash"
+    },
+    {
+      "name": "fx_burst",
+      "bone": "fx_burst"
+    },
+    {
+      "name": "fx_spark",
+      "bone": "fx_spark"
+    }
+  ],
+  "attachments": {
+    "fx_ring": {
+      "fx_ring": {
+        "type": "region",
+        "path": "fx_ring",
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 80
+      }
+    },
+    "cape": {
+      "cape": {
+        "type": "region",
+        "path": "cape",
+        "x": -24,
+        "y": -64,
+        "width": 128,
+        "height": 144
+      }
+    },
+    "upperarm_back": {
+      "upperarm_back": {
+        "type": "region",
+        "path": "upperarm_back",
+        "x": 0,
+        "y": -12,
+        "width": 32,
+        "height": 40
+      }
+    },
+    "forearm_back": {
+      "forearm_back": {
+        "type": "region",
+        "path": "forearm_back",
+        "x": 0,
+        "y": -12,
+        "width": 24,
+        "height": 32
+      }
+    },
+    "hand_back": {
+      "hand_back": {
+        "type": "region",
+        "path": "hand_back",
+        "x": 4,
+        "y": -8,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "thigh_back": {
+      "thigh_back": {
+        "type": "region",
+        "path": "thigh_back",
+        "x": 0,
+        "y": -12,
+        "width": 32,
+        "height": 40
+      }
+    },
+    "shin_back": {
+      "shin_back": {
+        "type": "region",
+        "path": "shin_back",
+        "x": 8,
+        "y": -20,
+        "width": 48,
+        "height": 56
+      }
+    },
+    "thigh_front": {
+      "thigh_front": {
+        "type": "region",
+        "path": "thigh_front",
+        "x": 0,
+        "y": -12,
+        "width": 32,
+        "height": 40
+      }
+    },
+    "shin_front": {
+      "shin_front": {
+        "type": "region",
+        "path": "shin_front",
+        "x": 8,
+        "y": -20,
+        "width": 48,
+        "height": 56
+      }
+    },
+    "skirt": {
+      "skirt": {
+        "type": "region",
+        "path": "skirt",
+        "x": 0,
+        "y": -16,
+        "width": 128,
+        "height": 56
+      }
+    },
+    "neck": {
+      "neck": {
+        "type": "region",
+        "path": "neck",
+        "x": 8,
+        "y": 0,
+        "width": 24,
+        "height": 24
+      }
+    },
+    "torso": {
+      "torso": {
+        "type": "region",
+        "path": "torso",
+        "x": 0,
+        "y": 40,
+        "width": 112,
+        "height": 88
+      }
+    },
+    "head": {
+      "head_neutral": {
+        "type": "region",
+        "path": "head_neutral",
+        "x": 0,
+        "y": 80,
+        "width": 224,
+        "height": 192
+      },
+      "head_blink": {
+        "type": "region",
+        "path": "head_blink",
+        "x": 0,
+        "y": 80,
+        "width": 224,
+        "height": 192
+      },
+      "head_attack": {
+        "type": "region",
+        "path": "head_attack",
+        "x": 0,
+        "y": 80,
+        "width": 224,
+        "height": 192
+      },
+      "head_hurt": {
+        "type": "region",
+        "path": "head_hurt",
+        "x": 0,
+        "y": 80,
+        "width": 224,
+        "height": 192
+      },
+      "head_drink": {
+        "type": "region",
+        "path": "head_drink",
+        "x": 0,
+        "y": 80,
+        "width": 224,
+        "height": 192
+      },
+      "head_tired": {
+        "type": "region",
+        "path": "head_tired",
+        "x": 0,
+        "y": 80,
+        "width": 224,
+        "height": 192
+      }
+    },
+    "item": {
+      "potion": {
+        "type": "region",
+        "path": "potion",
+        "x": 0,
+        "y": 8,
+        "width": 24,
+        "height": 40
+      }
+    },
+    "upperarm_front": {
+      "upperarm_front": {
+        "type": "region",
+        "path": "upperarm_front",
+        "x": 0,
+        "y": -12,
+        "width": 32,
+        "height": 40
+      }
+    },
+    "forearm_front": {
+      "forearm_front": {
+        "type": "region",
+        "path": "forearm_front",
+        "x": 0,
+        "y": -12,
+        "width": 24,
+        "height": 32
+      }
+    },
+    "weapon": {
+      "weapon": {
+        "type": "region",
+        "path": "weapon",
+        "x": 0,
+        "y": 56,
+        "width": 48,
+        "height": 160
+      }
+    },
+    "hand_front": {
+      "hand_front": {
+        "type": "region",
+        "path": "hand_front",
+        "x": 4,
+        "y": -8,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "fx_slash": {
+      "fx_slash": {
+        "type": "region",
+        "path": "fx_slash",
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 224
+      }
+    },
+    "fx_burst": {
+      "fx_burst": {
+        "type": "region",
+        "path": "fx_burst",
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 192
+      }
+    },
+    "fx_spark": {
+      "fx_spark": {
+        "type": "region",
+        "path": "fx_spark",
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 64
+      }
+    }
+  },
+  "pages": [
+    {
+      "width": 128,
+      "file": "LittleRedHood.png",
+      "regions": [
+        {
+          "page": "LittleRedHood.png",
+          "width": 28,
+          "name": "head",
+          "x": 2,
+          "y": 4,
+          "height": 24
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 14,
+          "name": "torso",
+          "x": 41,
+          "y": 10,
+          "height": 11
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 16,
+          "name": "cape",
+          "x": 72,
+          "y": 7,
+          "height": 18
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 16,
+          "name": "skirt",
+          "x": 104,
+          "y": 12,
+          "height": 7
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 4,
+          "name": "upperarm_back",
+          "x": 14,
+          "y": 45,
+          "height": 5
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 3,
+          "name": "forearm_back",
+          "x": 46,
+          "y": 46,
+          "height": 4
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 4,
+          "name": "upperarm_front",
+          "x": 78,
+          "y": 45,
+          "height": 5
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 3,
+          "name": "forearm_front",
+          "x": 110,
+          "y": 46,
+          "height": 4
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 4,
+          "name": "thigh_back",
+          "x": 14,
+          "y": 77,
+          "height": 5
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 6,
+          "name": "shin_back",
+          "x": 45,
+          "y": 76,
+          "height": 7
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 4,
+          "name": "thigh_front",
+          "x": 78,
+          "y": 77,
+          "height": 5
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 6,
+          "name": "shin_front",
+          "x": 109,
+          "y": 76,
+          "height": 7
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 4,
+          "name": "hand_back",
+          "x": 14,
+          "y": 110,
+          "height": 4
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 4,
+          "name": "hand_front",
+          "x": 46,
+          "y": 110,
+          "height": 4
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 6,
+          "name": "weapon",
+          "x": 77,
+          "y": 102,
+          "height": 20
+        },
+        {
+          "page": "LittleRedHood.png",
+          "width": 3,
+          "name": "potion",
+          "x": 110,
+          "y": 109,
+          "height": 5
+        }
+      ],
+      "height": 128
+    },
+    {
+      "width": 64,
+      "file": "LittleRedHoodFX.png",
+      "regions": [
+        {
+          "page": "LittleRedHoodFX.png",
+          "width": 28,
+          "name": "fx_slash",
+          "x": 2,
+          "y": 2,
+          "height": 28
+        },
+        {
+          "page": "LittleRedHoodFX.png",
+          "width": 24,
+          "name": "fx_burst",
+          "x": 36,
+          "y": 4,
+          "height": 24
+        },
+        {
+          "page": "LittleRedHoodFX.png",
+          "width": 28,
+          "name": "fx_ring",
+          "x": 2,
+          "y": 43,
+          "height": 10
+        },
+        {
+          "page": "LittleRedHoodFX.png",
+          "width": 8,
+          "name": "fx_spark",
+          "x": 44,
+          "y": 44,
+          "height": 8
+        }
+      ],
+      "height": 64
+    },
+    {
+      "width": 128,
+      "file": "LittleRedHoodFaces.png",
+      "regions": [
+        {
+          "page": "LittleRedHoodFaces.png",
+          "width": 28,
+          "name": "head_neutral",
+          "x": 2,
+          "y": 4,
+          "height": 24
+        },
+        {
+          "page": "LittleRedHoodFaces.png",
+          "width": 28,
+          "name": "head_blink",
+          "x": 34,
+          "y": 4,
+          "height": 24
+        },
+        {
+          "page": "LittleRedHoodFaces.png",
+          "width": 28,
+          "name": "head_attack",
+          "x": 66,
+          "y": 4,
+          "height": 24
+        },
+        {
+          "page": "LittleRedHoodFaces.png",
+          "width": 28,
+          "name": "head_hurt",
+          "x": 98,
+          "y": 4,
+          "height": 24
+        },
+        {
+          "page": "LittleRedHoodFaces.png",
+          "width": 28,
+          "name": "head_drink",
+          "x": 2,
+          "y": 36,
+          "height": 24
+        },
+        {
+          "page": "LittleRedHoodFaces.png",
+          "width": 28,
+          "name": "head_tired",
+          "x": 34,
+          "y": 36,
+          "height": 24
+        },
+        {
+          "page": "LittleRedHoodFaces.png",
+          "width": 3,
+          "name": "neck",
+          "x": 78,
+          "y": 46,
+          "height": 3
+        },
+        {
+          "page": "LittleRedHoodFaces.png",
+          "width": 8,
+          "name": "collar_front",
+          "x": 108,
+          "y": 46,
+          "height": 3
+        }
+      ],
+      "height": 64
+    }
+  ]
+}
