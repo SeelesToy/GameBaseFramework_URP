@@ -26,7 +26,7 @@
       "label": "行走",
       "duration": 0.8,
       "loop": true,
-      "notes": "0.8 秒原地行走；交替迈步、约一像素身体起伏，实体位移由游戏控制。",
+      "notes": "面向右的 0.8 秒原地前进步态；支撑鞋底从前向后，摆动腿屈膝抬起再前送，实体位移由游戏控制。",
       "events": [
         {
           "time": 0.08,
@@ -36,6 +36,27 @@
         },
         {
           "time": 0.4,
+          "name": "footstep",
+          "value": 1,
+          "text": "right"
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "label": "跑步",
+      "duration": 0.5,
+      "loop": true,
+      "notes": "0.5 秒原地前进跑步；加大步幅、前倾、披风后摆，交替支撑并有两次双脚腾空，实体位移由游戏控制。",
+      "events": [
+        {
+          "time": 0,
+          "name": "footstep",
+          "value": 0,
+          "text": "left"
+        },
+        {
+          "time": 0.25,
           "name": "footstep",
           "value": 1,
           "text": "right"
@@ -181,6 +202,41 @@
       ]
     },
     {
+      "name": "attack_thrust",
+      "label": "独立攻击 · 弓步戳击",
+      "duration": 0.84,
+      "loop": false,
+      "notes": "后收蓄力后大步弓身前刺，躯干前倾 30°、前膝屈曲、后腿蹬直，单手水平伸剑并停顿；不产生连招窗口。",
+      "events": [
+        {
+          "time": 0.22,
+          "name": "hit",
+          "value": 4,
+          "text": "attack_thrust"
+        }
+      ],
+      "presentation": {
+        "phases": [
+          {
+            "time": 0.12,
+            "label": "WIND UP"
+          },
+          {
+            "time": 0.22,
+            "label": "LUNGE HIT"
+          },
+          {
+            "time": 0.56,
+            "label": "RETRACT"
+          },
+          {
+            "time": 0.84,
+            "label": "READY"
+          }
+        ]
+      }
+    },
+    {
       "name": "defend",
       "label": "防御 · 举剑格挡",
       "duration": 0.78,
@@ -231,11 +287,115 @@
       ]
     },
     {
+      "name": "roll_forward",
+      "label": "前滚翻",
+      "duration": 0.98,
+      "loop": false,
+      "notes": "短蹲抱膝收成紧凑球形，顺时针翻滚一圈后展开；动画根原地，游戏在翻滚区间沿 +x 移动角色。",
+      "events": [
+        {
+          "time": 0.18,
+          "name": "roll_start",
+          "value": 0,
+          "text": ""
+        },
+        {
+          "time": 0.18,
+          "name": "invulnerable_on",
+          "value": 0,
+          "text": ""
+        },
+        {
+          "time": 0.58,
+          "name": "land",
+          "value": 0,
+          "text": "roll_forward"
+        },
+        {
+          "time": 0.66,
+          "name": "invulnerable_off",
+          "value": 0,
+          "text": ""
+        },
+        {
+          "time": 0.72,
+          "name": "roll_end",
+          "value": 0,
+          "text": ""
+        }
+      ],
+      "rootMotion": {
+        "policy": "in-place",
+        "axis": "+x",
+        "suggestedDistance": 640,
+        "units": "Spine units"
+      },
+      "rollPhases": {
+        "tuck": [
+          0.1,
+          0.18
+        ],
+        "core": [
+          0.18,
+          0.58
+        ],
+        "rotation": [
+          0.18,
+          0.58
+        ],
+        "weaponHidden": [
+          0.1,
+          0.82
+        ],
+        "unroll": [
+          0.58,
+          0.9
+        ]
+      },
+      "presentation": {
+        "travel": {
+          "start": 0.18,
+          "end": 0.72,
+          "distance": 640
+        },
+        "phases": [
+          {
+            "time": 0.1,
+            "label": "CROUCH"
+          },
+          {
+            "time": 0.18,
+            "label": "TUCK"
+          },
+          {
+            "time": 0.28,
+            "label": "90 DEG"
+          },
+          {
+            "time": 0.38,
+            "label": "180 DEG"
+          },
+          {
+            "time": 0.48,
+            "label": "270 DEG"
+          },
+          {
+            "time": 0.72,
+            "label": "OPEN"
+          },
+          {
+            "time": 0.98,
+            "label": "STAND"
+          }
+        ]
+      }
+    },
+    {
       "name": "skill_cast",
-      "label": "技能 · 蓄力剑光",
+      "label": "技能 · 蓄力突进",
       "duration": 1.5,
       "loop": false,
-      "notes": "举剑蓄力一拍，向前推出像素剑光。",
+      "notes": "举剑蓄力一拍后向前发力，保留技能释放与命中事件。",
       "events": [
         {
           "time": 0.2,
@@ -277,7 +437,7 @@
       "label": "倒地保持",
       "duration": 1.2,
       "loop": true,
-      "notes": "与倒地、击飞末帧及起身首帧一致。",
+      "notes": "与前倒 knockdown 末帧及 getup 首帧一致。",
       "events": []
     },
     {
@@ -297,16 +457,39 @@
     },
     {
       "name": "knockback",
-      "label": "被击飞",
+      "label": "被击飞 · 后仰倒地",
       "duration": 1.12,
       "loop": false,
-      "notes": "八像素视觉抛物线、翻转、坠地；水平击退由游戏控制。",
+      "notes": "受击向后仰倒，头落在脚后方、面部朝上；水平击退由游戏控制。",
       "events": [
         {
           "time": 0.8,
           "name": "land",
           "value": 2,
           "text": "knockback"
+        }
+      ]
+    },
+    {
+      "name": "down_back_loop",
+      "label": "仰躺保持",
+      "duration": 1.2,
+      "loop": true,
+      "notes": "与 knockback 末帧及 getup_back 首帧使用同一仰躺姿态。",
+      "events": []
+    },
+    {
+      "name": "getup_back",
+      "label": "仰躺起身",
+      "duration": 1.28,
+      "loop": false,
+      "notes": "由仰躺抬肩、屈膝坐起、撑身站立；保留独立的前倒起身动作。",
+      "events": [
+        {
+          "time": 1.03,
+          "name": "getup_complete",
+          "value": 0,
+          "text": ""
         }
       ]
     },
@@ -349,5 +532,5 @@
     "drink",
     "tired"
   ],
-  "revision": "Tiny pixel-art Red Hood: chibi rig, 24-color native sprites, 12fps stepped poses"
+  "revision": "Tiny pixel-art Red Hood v5: lunging sword thrust, compact forward roll, character animation without VFX"
 }

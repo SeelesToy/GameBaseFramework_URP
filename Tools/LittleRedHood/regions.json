@@ -135,45 +135,6 @@
     "height": 128
   },
   {
-    "width": 64,
-    "file": "LittleRedHoodFX.png",
-    "regions": [
-      {
-        "page": "LittleRedHoodFX.png",
-        "width": 28,
-        "name": "fx_slash",
-        "x": 2,
-        "y": 2,
-        "height": 28
-      },
-      {
-        "page": "LittleRedHoodFX.png",
-        "width": 24,
-        "name": "fx_burst",
-        "x": 36,
-        "y": 4,
-        "height": 24
-      },
-      {
-        "page": "LittleRedHoodFX.png",
-        "width": 28,
-        "name": "fx_ring",
-        "x": 2,
-        "y": 43,
-        "height": 10
-      },
-      {
-        "page": "LittleRedHoodFX.png",
-        "width": 8,
-        "name": "fx_spark",
-        "x": 44,
-        "y": 44,
-        "height": 8
-      }
-    ],
-    "height": 64
-  },
-  {
     "width": 128,
     "file": "LittleRedHoodFaces.png",
     "regions": [
