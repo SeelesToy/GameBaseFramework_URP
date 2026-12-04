@@ -33,6 +33,15 @@
       },
       "url": "https://package.openupm.com"
     },
+    "com.unity.cinemachine": {
+      "version": "https://github.com/Unity-Technologies/com.unity.cinemachine.git?path=/com.unity.cinemachine#release/2.9",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.test-framework": "1.1.31"
+      },
+      "hash": "c3ea3f30ca851e843ea5ba495ce52dce9b772ea0"
+    },
     "com.unity.collab-proxy": {
       "version": "2.0.4",
       "depth": 0,
