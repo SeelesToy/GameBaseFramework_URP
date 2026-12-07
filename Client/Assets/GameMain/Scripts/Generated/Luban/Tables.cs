@@ -13,26 +13,17 @@ namespace cfg
 {
 public partial class Tables
 {
-    public TbHero TbHero {get; }
-    public TbSkill TbSkill {get; }
-    public TbBuff TbBuff {get; }
-    public TbVoice TbVoice {get; }
+    public TbItem TbItem {get; }
 
     public Tables(System.Func<string, ByteBuf> loader)
     {
-        TbHero = new TbHero(loader("Assets/GameMain/Res/DataTables/Luban/tbhero.bytes"));
-        TbSkill = new TbSkill(loader("Assets/GameMain/Res/DataTables/Luban/tbskill.bytes"));
-        TbBuff = new TbBuff(loader("Assets/GameMain/Res/DataTables/Luban/tbbuff.bytes"));
-        TbVoice = new TbVoice(loader("Assets/GameMain/Res/DataTables/Luban/tbvoice.bytes"));
+        TbItem = new TbItem(loader("Assets/GameMain/Res/DataTables/Luban/tbitem.bytes"));
         ResolveRef();
     }
     
     private void ResolveRef()
     {
-        TbHero.ResolveRef(this);
-        TbSkill.ResolveRef(this);
-        TbBuff.ResolveRef(this);
-        TbVoice.ResolveRef(this);
+        TbItem.ResolveRef(this);
     }
 }
 
