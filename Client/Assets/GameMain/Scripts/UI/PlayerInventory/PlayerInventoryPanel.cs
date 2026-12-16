@@ -64,7 +64,7 @@ public class PlayerInventoryPanel : MonoBehaviour
 
     private void OnDisable()
     {
-        if (_inventory != null)
+        if(GameModule.Event != null)
             GameModule.Event.Unsubscribe(InventoryChangedEventArgs.EventId, OnInventoryChanged);
     }
 
