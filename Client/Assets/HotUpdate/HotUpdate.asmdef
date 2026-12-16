@@ -5,7 +5,10 @@
         "UnityGameFramework.Runtime",
         "Luban.Runtime",
         "YooAsset",
-        "UniTask"
+        "UniTask",
+        "Unity.TextMeshPro",
+        "GameResource.Runtime",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

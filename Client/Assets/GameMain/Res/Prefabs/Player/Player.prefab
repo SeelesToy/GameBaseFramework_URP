@@ -264,9 +264,11 @@ GameObject:
   m_Component:
   - component: {fileID: 4656312681559531199}
   - component: {fileID: 4656312681559531198}
+  - component: {fileID: 7493117349336344145}
+  - component: {fileID: 1971101304045771650}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -300,8 +302,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   eyes: {fileID: 4656312680957020654}
   playerFace: {fileID: 4656312681133214617}
+  playerModel: {fileID: 4656312680798347383}
   minPitch: -60
   maxPitch: 45
   sensitivityX: 0.7
   sensitivityY: 1.2
-  playerModel: {fileID: 4656312680798347383}
+  speed: 2
+--- !u!114 &7493117349336344145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4656312681559531196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ad34ccadcaad8b49b5205b9fd8696be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1971101304045771650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4656312681559531196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a071a30d2e4f4247b30abcbef5dba9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

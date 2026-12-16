@@ -184,7 +184,7 @@ public sealed class YooResourceComponent : GameFrameworkComponent
         return asset;
     }
 
-    private ResourcePackage GetPackage(string packageName = "")
+    internal ResourcePackage GetPackage(string packageName = "")
     {
         if (m_Destroyed)
             throw new ObjectDisposedException(nameof(YooResourceComponent));

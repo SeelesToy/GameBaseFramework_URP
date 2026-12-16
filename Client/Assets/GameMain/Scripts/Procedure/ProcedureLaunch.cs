@@ -22,6 +22,7 @@ public class ProcedureLaunch : ProcedureBase
 
         GameModule.InitFrameWorkComponents();
         GameModule.InitCustomComponents();
+        GameUI.Initialize();
         Log.Info("游戏启动");
         switchTimer = 3f;
     }

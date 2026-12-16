@@ -23,6 +23,7 @@ public sealed partial class ItemData : Luban.BeanBase
         Value = _buf.ReadInt();
         MaxHeap = _buf.ReadInt();
         Prefab = _buf.ReadString();
+        Icon = _buf.ReadString();
     }
 
     public static ItemData DeserializeItemData(ByteBuf _buf)
@@ -37,6 +38,7 @@ public sealed partial class ItemData : Luban.BeanBase
     public readonly int Value;
     public readonly int MaxHeap;
     public readonly string Prefab;
+    public readonly string Icon;
    
     public const int __ID__ = 1241678205;
     public override int GetTypeId() => __ID__;
@@ -55,6 +57,7 @@ public sealed partial class ItemData : Luban.BeanBase
         + "value:" + Value + ","
         + "maxHeap:" + MaxHeap + ","
         + "prefab:" + Prefab + ","
+        + "Icon:" + Icon + ","
         + "}";
     }
 }

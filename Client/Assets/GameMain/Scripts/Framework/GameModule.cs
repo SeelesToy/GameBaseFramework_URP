@@ -8,6 +8,7 @@ using UnityGameFramework.Runtime;
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(YooResourceComponent))]
+[RequireComponent(typeof(GameSceneComponent))]
 public class GameModule : MonoBehaviour
 {
     #region BaseComponents
@@ -48,8 +49,8 @@ public class GameModule : MonoBehaviour
     /// <summary>获取 YooAsset 资源组件。</summary>
     public static YooResourceComponent Resource { get; private set; }
 
-    /// <summary>获取场景组件。</summary>
-    public static SceneComponent Scene { get; private set; }
+    /// <summary>获取 YooAsset 业务场景组件；Launch 场景持续保留。</summary>
+    public static GameSceneComponent Scene { get; private set; }
 
     /// <summary>获取配置组件。</summary>
     public static SettingComponent Setting { get; private set; }
@@ -88,7 +89,7 @@ public class GameModule : MonoBehaviour
         ObjectPool = Get<ObjectPoolComponent>();
         Procedure = Get<ProcedureComponent>();
         Resource = Get<YooResourceComponent>();
-        Scene = Get<SceneComponent>();
+        Scene = Get<GameSceneComponent>();
         Setting = Get<SettingComponent>();
         Sound = Get<SoundComponent>();
         UI = Get<UIComponent>();

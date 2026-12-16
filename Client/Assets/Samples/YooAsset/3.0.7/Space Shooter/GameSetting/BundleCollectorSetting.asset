@@ -30,32 +30,16 @@ MonoBehaviour:
       AssetTags: 
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/GameMain/Res/UI/Battle
-        CollectorGUID: 8798ad375360433eca1b54263b00bd45
+      - CollectPath: Assets/GameMain/Res/Prefabs/UI
+        CollectorGUID: d957f7968391b7d4299165ce4ffb7586
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackDirectory
         FilterRuleName: CollectAll
         AssetTags: 
         UserData: 
-      - CollectPath: Assets/GameMain/Res/UI/Collection
-        CollectorGUID: 4f27224b920d21d7815818bb3ee324d0
-        CollectorType: 0
-        AddressRuleName: AddressByFileName
-        PackRuleName: PackDirectory
-        FilterRuleName: CollectAll
-        AssetTags: 
-        UserData: 
-      - CollectPath: Assets/GameMain/Res/UI/Common
-        CollectorGUID: ca5f5cf798879894c80ef40925266545
-        CollectorType: 0
-        AddressRuleName: AddressByFileName
-        PackRuleName: PackDirectory
-        FilterRuleName: CollectAll
-        AssetTags: 
-        UserData: 
-      - CollectPath: Assets/GameMain/Res/UI/MainMenu
-        CollectorGUID: dcecad35fd7aa6d48bd1811898a0f7b7
+      - CollectPath: Assets/GameMain/Res/UI
+        CollectorGUID: d1bd3df1b5a75ca4b9c40a2bf83e7499
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackDirectory

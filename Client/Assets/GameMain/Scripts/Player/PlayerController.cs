@@ -70,6 +70,6 @@ public class PlayerController : MonoBehaviour
         Vector3 direction = forward * vertical + right * horizontal;
         direction = Vector3.ClampMagnitude(direction, 1f);
         
-        transform.position += direction * speed * Time.deltaTime;
+        transform.position += direction * (speed * Time.deltaTime);
     }
 }
