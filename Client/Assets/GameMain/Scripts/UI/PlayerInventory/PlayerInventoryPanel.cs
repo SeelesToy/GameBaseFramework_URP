@@ -43,6 +43,7 @@ public class PlayerInventoryPanel : MonoBehaviour
             return;
 
         GameModule.Event.Subscribe(InventoryChangedEventArgs.EventId, OnInventoryChanged);
+        GameModule.Event.Subscribe(InventorySelectionChangedEventArgs.EventId, OnInventorySelected);
         RefreshAll();
     }
 
@@ -53,19 +54,31 @@ public class PlayerInventoryPanel : MonoBehaviour
         _inventory = args.Inventory;
         RefreshAll();
     }
+    
+    private void OnInventorySelected(object sender, GameEventArgs e)
+    {
+        var args = (InventorySelectionChangedEventArgs)e;
+
+        _inventory = args.Inventory;
+        RefreshAll();
+    }
+    
     private void RefreshAll()
     {
         // 首次 OnEnable 早于 Start，此时还没有创建格子。
         for (int i = 0; i < slots.Count; i++)
         {
-            slots[i].Refresh(_inventory.GetSlot(i));
+            slots[i].Refresh(_inventory.GetSlot(i), _inventory.SelectedIndex == i && _inventory.IsShow);
         }
     }
 
     private void OnDisable()
     {
-        if(GameModule.Event != null)
+        if (GameModule.Event != null)
+        {
             GameModule.Event.Unsubscribe(InventoryChangedEventArgs.EventId, OnInventoryChanged);
+            GameModule.Event.Unsubscribe(InventorySelectionChangedEventArgs.EventId, OnInventorySelected);
+        }
     }
 
     private void OnDestroy()

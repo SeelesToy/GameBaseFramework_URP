@@ -48,8 +48,9 @@ public class PlayerInventory : MonoBehaviour
 {
     private readonly SlotData[] _inventory =  new SlotData[10];
     public int Capacity => _inventory.Length;
-
-    public event Action OnInventoryChanged;
+    public int SelectedIndex { get; private set; } = 0;
+    public bool IsShow { get; private set; } = true;
+    public (SlotData, bool) SelectedSlot => (GetSlot(SelectedIndex), IsShow);
 
     private void Awake()
     {
@@ -70,8 +71,9 @@ public class PlayerInventory : MonoBehaviour
     /// <param name="item">要添加的物品数据。</param>
     /// <param name="amount">要添加的物品数量。</param>
     /// <param name="surplus">背包未能容纳的物品数量。</param>
+    /// <param name="target">目标位置</param>
     /// <returns>仍有剩余物品时返回 <c>false</c>，全部放入时返回 <c>true</c>。</returns>
-    public bool TryAddItem(ItemData item, int amount, out int surplus)
+    public bool TryAddItem(ItemData item, int amount, out int surplus, int target = -1)
     {
         surplus = amount;
         
@@ -79,24 +81,32 @@ public class PlayerInventory : MonoBehaviour
             return false;
         
         List<int> emptySlots = new List<int>();
-        for (int i = 0; i < _inventory.Length && surplus > 0; i++)
+        if (target >= 0 && target < Capacity)
         {
-            if (_inventory[i].amount <= 0)
+            surplus = AddItem(item, surplus, target);
+        }
+        else
+        {
+            for (int i = 0; i < _inventory.Length && surplus > 0; i++)
             {
-                _inventory[i].Clear();
-            }
+                if (_inventory[i].amount <= 0)
+                {
+                    _inventory[i].Clear();
+                }
 
-            if (_inventory[i].IsEmpty)
-            {
-                emptySlots.Add(i);
-                continue;
-            }
+                if (_inventory[i].IsEmpty)
+                {
+                    emptySlots.Add(i);
+                    continue;
+                }
 
-            if (_inventory[i].item.Id == item.Id)
-            {
-                surplus = AddItem(item, surplus, i);
+                if (_inventory[i].item.Id == item.Id)
+                {
+                    surplus = AddItem(item, surplus, i);
+                }
             }
         }
+        
 
         if (surplus > 0 && emptySlots.Count > 0)
         {
@@ -166,6 +176,22 @@ public class PlayerInventory : MonoBehaviour
         
         return surplus;
     }
-    
+
+    public void SelectSlot(int index)
+    {
+        if (index < 0 || index >= Capacity)
+            return;
+        if (SelectedIndex == index)
+            IsShow = !IsShow;
+        else
+        {
+            SelectedIndex = index;
+            IsShow = true;
+        }
+        
+        var args = ReferencePool.Acquire<InventorySelectionChangedEventArgs>();
+        args.Inventory = this;
+        GameModule.Event.FireNow(this, args);
+    }
     
 }

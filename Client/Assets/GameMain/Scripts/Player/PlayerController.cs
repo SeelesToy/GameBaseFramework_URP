@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -16,6 +17,27 @@ public class PlayerController : MonoBehaviour
     public Vector3 Right {get; private set;}
     
     private float pitch;
+
+    private PlayerInventory _inventory;
+    private static readonly KeyCode[] SlotKeys =
+    {
+        KeyCode.Alpha1,
+        KeyCode.Alpha2,
+        KeyCode.Alpha3,
+        KeyCode.Alpha4,
+        KeyCode.Alpha5,
+        KeyCode.Alpha6,
+        KeyCode.Alpha7,
+        KeyCode.Alpha8,
+        KeyCode.Alpha9,
+        KeyCode.Alpha0
+    };
+
+    private void Awake()
+    {
+        _inventory = GetComponent<PlayerInventory>();
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -30,6 +52,7 @@ public class PlayerController : MonoBehaviour
         Forward = playerModel.transform.forward;
         Right = playerModel.transform.right;
         Move();
+        SwitchInventorySlot();
     }
 
     //获取鼠标移动以转动身体
@@ -71,5 +94,17 @@ public class PlayerController : MonoBehaviour
         direction = Vector3.ClampMagnitude(direction, 1f);
         
         transform.position += direction * (speed * Time.deltaTime);
+    }
+    
+    private void SwitchInventorySlot()
+    {
+        for (int i = 0; i < SlotKeys.Length; i++)
+        {
+            if (Input.GetKeyDown(SlotKeys[i]))
+            {
+                _inventory.SelectSlot(i);
+                break;
+            }
+        }
     }
 }

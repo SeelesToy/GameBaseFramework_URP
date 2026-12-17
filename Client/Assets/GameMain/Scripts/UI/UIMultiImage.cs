@@ -5,8 +5,8 @@ using UnityGameFramework.Runtime;
 
 public class UIMultiImage : MonoBehaviour
 {
-    public Sprite[] Images;
-    public int imageIndex;
+    public List<Sprite> Images;
+    public int imageIndex = 0;
     public Image target;
     public bool setNativeSize = false;
     public float pivotX1 = 0.5f;
@@ -23,18 +23,18 @@ public class UIMultiImage : MonoBehaviour
         
     }
     
-    public void SetImageIndex(int index = 0)
+    public void SetImageIndex(int index = -1)
     {
-        if (target == null || Images.Length <= 0) {
+        if (target == null || Images.Count <= 0) {
             return;
         }
-        if (index < 0 || index >= Images.Length) {
-            index = 0;
-            Log.Error($"SetImageIndex called with index out of range, index: {index}, max index: {Images.Length}");
+        if (index > Images.Count) {
+            Log.Error($"SetImageIndex called with index out of range, index: {index}, max index: {Images.Count}");
         }
         imageIndex = index;
         target.sprite = Images[imageIndex];
-        if (setNativeSize) {
+        if (setNativeSize) 
+        {
             target.SetNativeSize();
         }
         
@@ -52,12 +52,22 @@ public class UIMultiImage : MonoBehaviour
     
     public void SetImageSprite(int index, Sprite sprite)
     {
-        if (index < Images.Length) {
+        if (index < Images.Count) 
+        {
             Images[index] = sprite;
         }
     }
     
-    public void Clear(){
-        target.sprite = null;   
+    public void Clear()
+    {
+        target.sprite = null;
+        if (Images.Count != 0 && GameModule.Resource != null)
+        {
+            foreach (var sprite in Images)
+            {
+                GameModule.Resource.UnloadAsset(sprite);
+            }
+        }
+        Images.Clear();
     }
 }
